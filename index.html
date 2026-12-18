@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VoltCraft Cords — Handcrafted Heavy-Duty & Custom Wire Cords</title>
+  <meta name="description" content="Shop handcrafted pure copper wire cords, metal-clad extension boxes, workshop cable reels, and custom-built power leads with islandwide delivery." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased">
+
+  <!-- Top Announcement Bar -->
+  <div class="bg-amber-500 text-slate-950 text-xs font-semibold py-2 px-4 text-center">
+    ⚡ Handcrafted 100% Pure Copper Wire Cords • Use <span class="font-mono-tech bg-slate-950 text-amber-400 px-1.5 py-0.5 rounded mx-1">VOLT10</span> for 10% OFF • Islandwide Cash on Delivery
+  </div>
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-50 bg-slate-950/95 backdrop-blur-md border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="index.html" class="flex items-center gap-2.5 group shrink-0">
+        <div class="w-9 h-9 rounded-xl bg-amber-500 text-slate-950 flex items-center justify-center shadow-lg shadow-amber-500/20 group-hover:scale-105 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+        </div>
+        <div>
+          <span class="font-display font-bold text-lg text-white tracking-tight">VoltCraft</span>
+          <span class="hidden sm:inline-block text-[10px] font-mono-tech uppercase tracking-widest text-amber-400 ml-1">Cords</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
+        <a href="index.html" data-nav-link class="hover:text-amber-400 transition">Home</a>
+        <a href="shop.html" data-nav-link class="hover:text-amber-400 transition">Shop Cords</a>
+        <a href="custom-builder.html" data-nav-link class="hover:text-amber-400 transition">Custom Builder</a>
+        <a href="about.html" data-nav-link class="hover:text-amber-400 transition">Craft &amp; Safety</a>
+        <a href="contact.html" data-nav-link class="hover:text-amber-400 transition">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <button data-open-search class="p-2 rounded-xl text-slate-300 hover:text-white hover:bg-slate-800 transition" aria-label="Search Cords">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        </button>
+        <button data-open-cart class="relative inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-sm font-semibold border border-slate-700 transition">
+          <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+          <span class="hidden sm:inline">Cart</span>
+          <span data-cart-count class="hidden px-1.5 py-0.5 text-[11px] font-mono-tech font-bold rounded-full bg-amber-500 text-slate-950">0</span>
+        </button>
+        <button id="mobile-menu-btn" class="md:hidden p-2 rounded-xl text-slate-300 hover:text-white hover:bg-slate-800" aria-label="Menu">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-800 bg-slate-950 px-4 py-4 space-y-2 text-sm font-medium text-slate-300">
+      <a href="index.html" data-nav-link class="block py-2 px-3 rounded-lg hover:bg-slate-900">Home</a>
+      <a href="shop.html" data-nav-link class="block py-2 px-3 rounded-lg hover:bg-slate-900">Shop Cords</a>
+      <a href="custom-builder.html" data-nav-link class="block py-2 px-3 rounded-lg hover:bg-slate-900">Custom Builder</a>
+      <a href="about.html" data-nav-link class="block py-2 px-3 rounded-lg hover:bg-slate-900">Craft &amp; Safety</a>
+      <a href="contact.html" data-nav-link class="block py-2 px-3 rounded-lg hover:bg-slate-900">Contact</a>
+      <a href="cart.html" class="block py-2 px-3 rounded-lg bg-amber-500 text-slate-950 font-bold text-center mt-2">View Cart &amp; Checkout</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative bg-slate-950 bg-tech-grid bg-copper-glow text-white overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20 grid lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-6 space-y-6">
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-mono-tech">
+          <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+          WORKSHOP-GRADE • 100% PURE COPPER CORDS
+        </div>
+        <h1 class="font-display font-bold text-4xl sm:text-5xl lg:text-[3.4rem] leading-[1.08] tracking-tight">
+          Custom Wire Cords Built for <span class="text-amber-400">Zero-Melt</span> Power.
+        </h1>
+        <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-xl">
+          Stop risking your appliances with thin store-bought extensions. Every VoltCraft cord is hand-terminated with genuine 1.5mm², 2.5mm², or 4.0mm² pure copper wire, solid brass terminals, and full load testing.
+        </p>
+
+        <div class="flex flex-wrap gap-3.5 pt-1">
+          <a href="shop.html" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm transition shadow-lg shadow-amber-500/25">
+            Shop Ready-Made Cords
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+          </a>
+          <a href="custom-builder.html" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-semibold text-sm border border-slate-700 transition">
+            <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/></svg>
+            Build Custom Cord
+          </a>
+        </div>
+
+        <div class="grid grid-cols-3 gap-4 pt-6 border-t border-slate-800/80 max-w-lg">
+          <div>
+            <p class="font-display font-bold text-2xl text-white">1,850+</p>
+            <p class="text-xs text-slate-400">Custom Cords Sold</p>
+          </div>
+          <div>
+            <p class="font-display font-bold text-2xl text-amber-400">32A</p>
+            <p class="text-xs text-slate-400">Max Industrial Spec</p>
+          </div>
+          <div>
+            <p class="font-display font-bold text-2xl text-white">2 Years</p>
+            <p class="text-xs text-slate-400">Full Replacement</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-6 relative">
+        <div class="relative rounded-3xl overflow-hidden border border-slate-800 shadow-2xl bg-slate-900">
+          <img src="assets/images/hero-cord.jpg" alt="Handcrafted heavy-duty black and amber wire cord with 4-way steel socket box" class="w-full h-[360px] sm:h-[440px] object-cover" />
+          <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-transparent to-transparent"></div>
+          <div class="absolute bottom-5 left-5 right-5 flex flex-wrap items-end justify-between gap-3">
+            <div class="bg-slate-950/85 backdrop-blur-md border border-slate-700/80 rounded-2xl px-4 py-3">
+              <p class="text-[11px] font-mono-tech uppercase tracking-wider text-amber-400">Flagship Build</p>
+              <p class="font-display font-bold text-white text-base">VoltGrid Signature 4-Way Lead</p>
+              <p class="text-xs text-slate-300 font-mono-tech">2.5mm² Copper • 13A Fused • 3250W</p>
+            </div>
+            <a href="product.html?id=vc-amber-workshop" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs transition shadow-lg">
+              View Build — Rs. 5,400
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Engineering Guarantees -->
+  <section class="border-b border-slate-200 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 grid grid-cols-2 lg:grid-cols-4 gap-6">
+      <div class="flex items-start gap-3">
+        <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+        </div>
+        <div>
+          <h3 class="font-display font-bold text-sm text-slate-900">100% Pure Copper</h3>
+          <p class="text-xs text-slate-500 mt-0.5">Never copper-clad aluminum. Zero heat buildup under full load.</p>
+        </div>
+      </div>
+      <div class="flex items-start gap-3">
+        <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+        </div>
+        <div>
+          <h3 class="font-display font-bold text-sm text-slate-900">Bench Load Tested</h3>
+          <p class="text-xs text-slate-500 mt-0.5">Every plug &amp; socket passes polarity, earth, and load checks.</p>
+        </div>
+      </div>
+      <div class="flex items-start gap-3">
+        <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 4a2 2 0 114 0v1a1 1 0 001 1h3a1 1 0 011 1v3a1 1 0 01-1 1h-1a2 2 0 100 4h1a1 1 0 011 1v3a1 1 0 01-1 1h-3a1 1 0 01-1-1v-1a2 2 0 10-4 0v1a1 1 0 01-1 1H7a1 1 0 01-1-1v-3a1 1 0 00-1-1H4a2 2 0 110-4h1a1 1 0 001-1V7a1 1 0 011-1h3a1 1 0 001-1V4z"/></svg>
+        </div>
+        <div>
+          <h3 class="font-display font-bold text-sm text-slate-900">Custom Lengths (2m–50m)</h3>
+          <p class="text-xs text-slate-500 mt-0.5">Exact meter lengths &amp; plug styles built to your specification.</p>
+        </div>
+      </div>
+      <div class="flex items-start gap-3">
+        <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"/></svg>
+        </div>
+        <div>
+          <h3 class="font-display font-bold text-sm text-slate-900">Islandwide Delivery</h3>
+          <p class="text-xs text-slate-500 mt-0.5">Cash on Delivery across Sri Lanka in 1–3 working days.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Shop by Category -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+      <div>
+        <span class="text-xs font-mono-tech uppercase tracking-widest text-amber-600 font-semibold">Categories</span>
+        <h2 class="font-display font-bold text-3xl text-slate-900 mt-1">Built for Every Load</h2>
+      </div>
+      <a href="shop.html" class="text-sm font-bold text-slate-900 hover:text-amber-600 inline-flex items-center gap-1.5">
+        View All 8 Models
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+
+    <div class="grid grid-cols-2 md:grid-cols-5 gap-4">
+      <a href="shop.html?category=Heavy+Duty" class="group bg-white rounded-2xl border border-slate-200 hover:border-amber-500 p-4 transition shadow-sm">
+        <div class="aspect-square rounded-xl overflow-hidden bg-slate-100 mb-3">
+          <img src="assets/images/metal-extension-box.jpg" alt="Heavy Duty Metal Boxes" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+        </div>
+        <h3 class="font-display font-bold text-sm text-slate-900">Heavy Duty Boxes</h3>
+        <p class="text-xs text-slate-500 mt-0.5">13A &amp; 20A Steel Clad</p>
+      </a>
+      <a href="shop.html?category=Appliance+Leads" class="group bg-white rounded-2xl border border-slate-200 hover:border-amber-500 p-4 transition shadow-sm">
+        <div class="aspect-square rounded-xl overflow-hidden bg-slate-100 mb-3">
+          <img src="assets/images/heavy-duty-yellow.jpg" alt="15A Appliance Leads" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+        </div>
+        <h3 class="font-display font-bold text-sm text-slate-900">15A Appliance Leads</h3>
+        <p class="text-xs text-slate-500 mt-0.5">AC, Washer &amp; Irons</p>
+      </a>
+      <a href="shop.html?category=Workshop+Reels" class="group bg-white rounded-2xl border border-slate-200 hover:border-amber-500 p-4 transition shadow-sm">
+        <div class="aspect-square rounded-xl overflow-hidden bg-slate-100 mb-3">
+          <img src="assets/images/workshop-reel.jpg" alt="Workshop Cable Reels" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+        </div>
+        <h3 class="font-display font-bold text-sm text-slate-900">Workshop Reels</h3>
+        <p class="text-xs text-slate-500 mt-0.5">15m–40m Steel Drums</p>
+      </a>
+      <a href="shop.html?category=Braided+Desk" class="group bg-white rounded-2xl border border-slate-200 hover:border-amber-500 p-4 transition shadow-sm">
+        <div class="aspect-square rounded-xl overflow-hidden bg-slate-100 mb-3">
+          <img src="assets/images/braided-desk-cord.jpg" alt="Braided Desk Cords" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+        </div>
+        <h3 class="font-display font-bold text-sm text-slate-900">Braided Desk Strips</h3>
+        <p class="text-xs text-slate-500 mt-0.5">USB-C PD &amp; Surge</p>
+      </a>
+      <a href="shop.html?category=Outdoor+Waterproof" class="group bg-white rounded-2xl border border-slate-200 hover:border-amber-500 p-4 transition shadow-sm col-span-2 md:col-span-1">
+        <div class="aspect-square rounded-xl overflow-hidden bg-slate-100 mb-3">
+          <img src="assets/images/yellow-cord-alt.jpg" alt="Outdoor Site Cords" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+        </div>
+        <h3 class="font-display font-bold text-sm text-slate-900">Outdoor Site Leads</h3>
+        <p class="text-xs text-slate-500 mt-0.5">Tinned Marine Copper</p>
+      </a>
+    </div>
+  </section>
+
+  <!-- Featured Best-Selling Wire Cords -->
+  <section class="bg-slate-100/80 border-y border-slate-200 py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        <div>
+          <span class="text-xs font-mono-tech uppercase tracking-widest text-amber-600 font-semibold">Best Sellers</span>
+          <h2 class="font-display font-bold text-3xl text-slate-900 mt-1">Top Handcrafted Wire Cords</h2>
+          <p class="text-sm text-slate-600 mt-1">Select your exact length directly on any card and add to cart in one click.</p>
+        </div>
+        <a href="shop.html" class="px-5 py-2.5 rounded-xl bg-slate-950 hover:bg-slate-800 text-white text-sm font-bold transition self-start sm:self-auto">
+          Browse Full Catalog
+        </a>
+      </div>
+
+      <div id="featured-products-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Populated dynamically by js/app.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Custom Builder Spotlight -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <div class="bg-slate-950 rounded-3xl overflow-hidden border border-slate-800 shadow-2xl grid lg:grid-cols-12 items-center">
+      <div class="lg:col-span-6 p-8 sm:p-12 space-y-5 text-white">
+        <span class="inline-block px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-400 text-xs font-mono-tech">CUSTOM WIRE STUDIO</span>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl leading-tight">
+          Need a 17m 15A Cord or 6-Way Metal Box? <span class="text-amber-400">Configure Yours.</span>
+        </h2>
+        <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+          Use our interactive Custom Cord Builder to pick your copper cross-section (1.5mm², 2.5mm², or 4.0mm²), exact length from 2m to 50m, input plug, outlet box, and cable sheath color with instant live pricing.
+        </p>
+        <ul class="space-y-2.5 text-sm text-slate-200 pt-1">
+          <li class="flex items-center gap-2.5">
+            <span class="w-5 h-5 rounded-full bg-amber-500 text-slate-950 font-bold text-xs flex items-center justify-center">✓</span>
+            Crimped brass ferrules inside every screw terminal
+          </li>
+          <li class="flex items-center gap-2.5">
+            <span class="w-5 h-5 rounded-full bg-amber-500 text-slate-950 font-bold text-xs flex items-center justify-center">✓</span>
+            Built &amp; Megger-tested within 24 hours of ordering
+          </li>
+          <li class="flex items-center gap-2.5">
+            <span class="w-5 h-5 rounded-full bg-amber-500 text-slate-950 font-bold text-xs flex items-center justify-center">✓</span>
+            Direct WhatsApp or Cart checkout with Cash on Delivery
+          </li>
+        </ul>
+        <div class="pt-3">
+          <a href="custom-builder.html" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm transition">
+            Launch Custom Cord Builder
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="lg:col-span-6 h-full min-h-[320px]">
+        <img src="assets/images/copper-craftsmanship.jpg" alt="Precision pure copper wire termination on workshop bench" class="w-full h-full object-cover" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="bg-white border-t border-slate-200 py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="text-xs font-mono-tech uppercase tracking-widest text-amber-600 font-semibold">Verified Buyers</span>
+        <h2 class="font-display font-bold text-3xl text-slate-900 mt-1">Trusted by Workshops &amp; Homes</h2>
+      </div>
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="p-6 rounded-2xl border border-slate-200 bg-slate-50">
+          <div class="text-amber-500 text-sm mb-3">★★★★★</div>
+          <p class="text-sm text-slate-700 leading-relaxed">"Bought two TitanClad 4-way 10m cords for my wood workshop. Even running a miter saw and dust extractor together, the cable stays completely cool. Miles ahead of hardware shop extensions."</p>
+          <div class="mt-4 pt-4 border-t border-slate-200">
+            <p class="font-display font-bold text-sm text-slate-900">Kasun Perera</p>
+            <p class="text-xs text-slate-500">Custom Furniture Studio, Moratuwa</p>
+          </div>
+        </div>
+        <div class="p-6 rounded-2xl border border-slate-200 bg-slate-50">
+          <div class="text-amber-500 text-sm mb-3">★★★★★</div>
+          <p class="text-sm text-slate-700 leading-relaxed">"Used the Custom Cord Builder for a 15-meter 2.5mm² 15A round-pin lead for our pressure washer. Super solid build, arrived in Kandy in 2 days via Cash on Delivery."</p>
+          <div class="mt-4 pt-4 border-t border-slate-200">
+            <p class="font-display font-bold text-sm text-slate-900">Dilshan Jayawardena</p>
+            <p class="text-xs text-slate-500">Auto Detailing Bay, Kandy</p>
+          </div>
+        </div>
+        <div class="p-6 rounded-2xl border border-slate-200 bg-slate-50">
+          <div class="text-amber-500 text-sm mb-3">★★★★★</div>
+          <p class="text-sm text-slate-700 leading-relaxed">"The StudioWeave braided power bar looks amazing under my standing desk and powers my dual monitors, MacBook via USB-C, and studio speakers cleanly without any hum."</p>
+          <div class="mt-4 pt-4 border-t border-slate-200">
+            <p class="font-display font-bold text-sm text-slate-900">Nethmi Fernando</p>
+            <p class="text-xs text-slate-500">Audio &amp; Video Editor, Colombo 05</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-slate-950 text-slate-300 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-10">
+      <div class="space-y-4">
+        <a href="index.html" class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-amber-500 text-slate-950 flex items-center justify-center">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+          </div>
+          <span class="font-display font-bold text-lg text-white">VoltCraft Cords</span>
+        </a>
+        <p class="text-xs text-slate-400 leading-relaxed">
+          Handcrafted pure copper extension cords, industrial power leads, and custom-wired socket boxes built to Sri Lankan &amp; UK electrical safety standards.
+        </p>
+      </div>
+      <div>
+        <h4 class="font-display font-bold text-white text-sm mb-4">Pages</h4>
+        <ul class="space-y-2.5 text-xs">
+          <li><a href="index.html" class="hover:text-amber-400 transition">Home</a></li>
+          <li><a href="shop.html" class="hover:text-amber-400 transition">Shop Ready Cords</a></li>
+          <li><a href="custom-builder.html" class="hover:text-amber-400 transition">Custom Cord Builder</a></li>
+          <li><a href="about.html" class="hover:text-amber-400 transition">Craftsmanship &amp; Safety</a></li>
+          <li><a href="contact.html" class="hover:text-amber-400 transition">Contact &amp; Wholesale</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-display font-bold text-white text-sm mb-4">Cord Categories</h4>
+        <ul class="space-y-2.5 text-xs">
+          <li><a href="shop.html?category=Heavy+Duty" class="hover:text-amber-400 transition">13A / 20A Metal Boxes</a></li>
+          <li><a href="shop.html?category=Appliance+Leads" class="hover:text-amber-400 transition">15A Appliance Leads</a></li>
+          <li><a href="shop.html?category=Workshop+Reels" class="hover:text-amber-400 transition">Workshop Cable Reels</a></li>
+          <li><a href="shop.html?category=Braided+Desk" class="hover:text-amber-400 transition">Braided Desk Strips</a></li>
+          <li><a href="shop.html?category=Outdoor+Waterproof" class="hover:text-amber-400 transition">Outdoor Site Cords</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-display font-bold text-white text-sm mb-4">Workshop &amp; Orders</h4>
+        <ul class="space-y-2.5 text-xs text-slate-400">
+          <li>No. 48, Galle Road, Dehiwala, Colombo</li>
+          <li>Hotline / WhatsApp: <span class="text-white font-mono-tech">+94 77 123 4567</span></li>
+          <li>Email: <span class="text-white">orders@voltcraftcords.lk</span></li>
+          <li class="pt-1 text-amber-400 font-semibold">Promo Code: VOLT10 (10% Off)</li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-slate-900 py-5 px-4 text-center text-xs text-slate-500">
+      © 2026 VoltCraft Cords. Handcrafted Pure Copper Wire Cords. All rights reserved.
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

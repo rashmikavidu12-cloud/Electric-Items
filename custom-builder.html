@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Custom Wire Cord Builder | VoltCraft Cords</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased">
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-50 bg-slate-950/95 backdrop-blur-md border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="index.html" class="flex items-center gap-2.5 shrink-0">
+        <div class="w-9 h-9 rounded-xl bg-amber-500 text-slate-950 flex items-center justify-center">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+        </div>
+        <div>
+          <span class="font-display font-bold text-lg text-white tracking-tight">VoltCraft</span>
+          <span class="hidden sm:inline-block text-[10px] font-mono-tech uppercase tracking-widest text-amber-400 ml-1">Cords</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
+        <a href="index.html" data-nav-link class="hover:text-amber-400 transition">Home</a>
+        <a href="shop.html" data-nav-link class="hover:text-amber-400 transition">Shop Cords</a>
+        <a href="custom-builder.html" data-nav-link class="hover:text-amber-400 transition">Custom Builder</a>
+        <a href="about.html" data-nav-link class="hover:text-amber-400 transition">Craft &amp; Safety</a>
+        <a href="contact.html" data-nav-link class="hover:text-amber-400 transition">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <button data-open-search class="p-2 rounded-xl text-slate-300 hover:text-white hover:bg-slate-800 transition" aria-label="Search Cords">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        </button>
+        <button data-open-cart class="relative inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-sm font-semibold border border-slate-700 transition">
+          <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+          <span class="hidden sm:inline">Cart</span>
+          <span data-cart-count class="hidden px-1.5 py-0.5 text-[11px] font-mono-tech font-bold rounded-full bg-amber-500 text-slate-950">0</span>
+        </button>
+        <button id="mobile-menu-btn" class="md:hidden p-2 rounded-xl text-slate-300 hover:text-white hover:bg-slate-800" aria-label="Menu">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-800 bg-slate-950 px-4 py-4 space-y-2 text-sm font-medium text-slate-300">
+      <a href="index.html" data-nav-link class="block py-2 px-3 rounded-lg hover:bg-slate-900">Home</a>
+      <a href="shop.html" data-nav-link class="block py-2 px-3 rounded-lg hover:bg-slate-900">Shop Cords</a>
+      <a href="custom-builder.html" data-nav-link class="block py-2 px-3 rounded-lg hover:bg-slate-900">Custom Builder</a>
+      <a href="about.html" data-nav-link class="block py-2 px-3 rounded-lg hover:bg-slate-900">Craft &amp; Safety</a>
+      <a href="contact.html" data-nav-link class="block py-2 px-3 rounded-lg hover:bg-slate-900">Contact</a>
+    </div>
+  </header>
+
+  <!-- Header -->
+  <section class="bg-slate-950 bg-tech-grid text-white py-12 border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <span class="text-xs font-mono-tech uppercase tracking-widest text-amber-400">Custom Wire Studio</span>
+      <h1 class="font-display font-bold text-3xl sm:text-4xl mt-1">Configure Your Custom Wire Cord</h1>
+      <p class="text-slate-400 text-sm mt-2 max-w-2xl">Pick your copper gauge, exact length up to 50m, plug standard, socket box, and jacket finish. Built by hand and bench-tested before dispatch.</p>
+    </div>
+  </section>
+
+  <!-- Configurator -->
+  <main id="custom-builder-root" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 grid lg:grid-cols-12 gap-8 items-start">
+    <!-- Left Controls -->
+    <div class="lg:col-span-7 space-y-6">
+
+      <!-- Step 1: Copper Gauge -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="font-display font-bold text-lg text-slate-900">1. Select Copper Wire Gauge</h2>
+          <span class="text-xs font-mono-tech text-slate-500">3-Core Pure Copper</span>
+        </div>
+        <div class="grid sm:grid-cols-3 gap-3">
+          <button type="button" data-cb-gauge="1.5mm" class="p-4 rounded-xl border-2 border-slate-200 bg-white text-left transition hover:border-amber-400">
+            <div class="flex items-center justify-between">
+              <span class="font-display font-bold text-slate-900">1.5mm²</span>
+              <span class="text-xs font-mono-tech px-2 py-0.5 rounded bg-slate-100 text-slate-700">13A</span>
+            </div>
+            <p class="text-xs text-slate-500 mt-1.5">Up to 3,120W • PCs, TVs &amp; home setup</p>
+            <p class="text-xs font-mono-tech font-semibold text-amber-600 mt-2">Rs. 260 / meter</p>
+          </button>
+          <button type="button" data-cb-gauge="2.5mm" class="p-4 rounded-xl border-2 border-amber-500 bg-amber-50 text-left transition">
+            <div class="flex items-center justify-between">
+              <span class="font-display font-bold text-slate-900">2.5mm²</span>
+              <span class="text-xs font-mono-tech px-2 py-0.5 rounded bg-amber-500 text-slate-950 font-bold">16A</span>
+            </div>
+            <p class="text-xs text-slate-600 mt-1.5">Up to 3,680W • Irons, ACs &amp; power tools</p>
+            <p class="text-xs font-mono-tech font-semibold text-amber-700 mt-2">Rs. 390 / meter</p>
+          </button>
+          <button type="button" data-cb-gauge="4.0mm" class="p-4 rounded-xl border-2 border-slate-200 bg-white text-left transition hover:border-amber-400">
+            <div class="flex items-center justify-between">
+              <span class="font-display font-bold text-slate-900">4.0mm²</span>
+              <span class="text-xs font-mono-tech px-2 py-0.5 rounded bg-slate-900 text-amber-400">32A</span>
+            </div>
+            <p class="text-xs text-slate-500 mt-1.5">Up to 7,360W • Welders &amp; generators</p>
+            <p class="text-xs font-mono-tech font-semibold text-amber-600 mt-2">Rs. 640 / meter</p>
+          </button>
+        </div>
+      </div>
+
+      <!-- Step 2: Length -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="font-display font-bold text-lg text-slate-900">2. Exact Cable Length</h2>
+          <span id="cb-length-value" class="font-mono-tech font-bold text-lg text-amber-600">5 Meters</span>
+        </div>
+        <input id="cb-length-slider" type="range" min="2" max="50" value="5" step="1" class="volt-slider" />
+        <div class="flex justify-between text-xs font-mono-tech text-slate-400 mt-2">
+          <span>2m</span>
+          <span>10m</span>
+          <span>20m</span>
+          <span>35m</span>
+          <span>50m</span>
+        </div>
+      </div>
+
+      <!-- Step 3: Plug Standard -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+        <h2 class="font-display font-bold text-lg text-slate-900 mb-4">3. Input Plug Type</h2>
+        <div class="grid sm:grid-cols-3 gap-3">
+          <button type="button" data-cb-plug="13A-UK" class="p-4 rounded-xl border-2 border-amber-500 bg-amber-50 text-left transition">
+            <p class="font-display font-bold text-sm text-slate-900">13A Fused UK/SL</p>
+            <p class="text-xs text-slate-600 mt-1">Square pins + BS1362 fuse</p>
+            <p class="text-xs font-mono-tech text-amber-700 mt-2">+ Rs. 650</p>
+          </button>
+          <button type="button" data-cb-plug="15A-RND" class="p-4 rounded-xl border-2 border-slate-200 bg-white text-left transition hover:border-amber-400">
+            <p class="font-display font-bold text-sm text-slate-900">15A Round Pin</p>
+            <p class="text-xs text-slate-500 mt-1">Heavy AC / wall socket pin</p>
+            <p class="text-xs font-mono-tech text-amber-600 mt-2">+ Rs. 850</p>
+          </button>
+          <button type="button" data-cb-plug="32A-CEE" class="p-4 rounded-xl border-2 border-slate-200 bg-white text-left transition hover:border-amber-400">
+            <p class="font-display font-bold text-sm text-slate-900">32A Blue CEE</p>
+            <p class="text-xs text-slate-500 mt-1">Industrial IP44 commando</p>
+            <p class="text-xs font-mono-tech text-amber-600 mt-2">+ Rs. 1,950</p>
+          </button>
+        </div>
+      </div>
+
+      <!-- Step 4: Outlet Box -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+        <h2 class="font-display font-bold text-lg text-slate-900 mb-4">4. Socket / Outlet End</h2>
+        <div class="grid sm:grid-cols-2 gap-3">
+          <button type="button" data-cb-box="1-WAY" class="p-4 rounded-xl border-2 border-slate-200 bg-white text-left transition hover:border-amber-400">
+            <p class="font-display font-bold text-sm text-slate-900">1-Way Heavy Trailing Socket</p>
+            <p class="text-xs text-slate-500 mt-1">Rubberized single-outlet coupler (+ Rs. 700)</p>
+          </button>
+          <button type="button" data-cb-box="2-WAY-METAL" class="p-4 rounded-xl border-2 border-slate-200 bg-white text-left transition hover:border-amber-400">
+            <p class="font-display font-bold text-sm text-slate-900">2-Way Metal-Clad Switched</p>
+            <p class="text-xs text-slate-500 mt-1">Galvanized steel 2-gang box (+ Rs. 1,850)</p>
+          </button>
+          <button type="button" data-cb-box="4-WAY-METAL" class="p-4 rounded-xl border-2 border-amber-500 bg-amber-50 text-left transition">
+            <p class="font-display font-bold text-sm text-slate-900">4-Way Metal-Clad + Neon</p>
+            <p class="text-xs text-slate-600 mt-1">Workshop favorite 4-gang steel (+ Rs. 2,650)</p>
+          </button>
+          <button type="button" data-cb-box="6-WAY-SURGE" class="p-4 rounded-xl border-2 border-slate-200 bg-white text-left transition hover:border-amber-400">
+            <p class="font-display font-bold text-sm text-slate-900">6-Way Heavy Surge Strip</p>
+            <p class="text-xs text-slate-500 mt-1">MOV surge protection + master breaker (+ Rs. 3,400)</p>
+          </button>
+        </div>
+      </div>
+
+      <!-- Step 5: Jacket Finish -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+        <h2 class="font-display font-bold text-lg text-slate-900 mb-4">5. Cable Jacket Color &amp; Finish</h2>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <button type="button" data-cb-jacket="black" class="p-3.5 rounded-xl border-2 border-amber-500 bg-amber-50 text-left transition">
+            <span class="block w-6 h-6 rounded-full bg-slate-900 border border-slate-700 mb-2"></span>
+            <p class="text-xs font-bold text-slate-900">Matte Black</p>
+            <p class="text-[11px] text-slate-500">Included</p>
+          </button>
+          <button type="button" data-cb-jacket="yellow" class="p-3.5 rounded-xl border-2 border-slate-200 bg-white text-left transition hover:border-amber-400">
+            <span class="block w-6 h-6 rounded-full bg-yellow-400 border border-yellow-500 mb-2"></span>
+            <p class="text-xs font-bold text-slate-900">Safety Yellow</p>
+            <p class="text-[11px] text-slate-500">+ Rs. 200</p>
+          </button>
+          <button type="button" data-cb-jacket="orange" class="p-3.5 rounded-xl border-2 border-slate-200 bg-white text-left transition hover:border-amber-400">
+            <span class="block w-6 h-6 rounded-full bg-orange-500 border border-orange-600 mb-2"></span>
+            <p class="text-xs font-bold text-slate-900">High-Vis Orange</p>
+            <p class="text-[11px] text-slate-500">+ Rs. 200</p>
+          </button>
+          <button type="button" data-cb-jacket="braided" class="p-3.5 rounded-xl border-2 border-slate-200 bg-white text-left transition hover:border-amber-400">
+            <span class="block w-6 h-6 rounded-full bg-slate-600 border border-slate-400 mb-2"></span>
+            <p class="text-xs font-bold text-slate-900">Woven Braid</p>
+            <p class="text-[11px] text-slate-500">+ Rs. 600</p>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Sticky Schematic & Price Summary -->
+    <aside class="lg:col-span-5 lg:sticky lg:top-24 bg-slate-950 text-white rounded-3xl border border-slate-800 p-6 sm:p-8 shadow-2xl space-y-6">
+      <div class="flex items-center justify-between">
+        <div>
+          <span class="text-[11px] font-mono-tech uppercase tracking-widest text-amber-400">Live Blueprint</span>
+          <h3 class="font-display font-bold text-xl mt-0.5">Your Custom Build</h3>
+        </div>
+        <div class="flex gap-2">
+          <span id="cb-rating-badge" class="px-2.5 py-1 rounded-lg bg-amber-500 text-slate-950 font-mono-tech font-bold text-xs">16A</span>
+          <span id="cb-watts-badge" class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-200 font-mono-tech text-xs">3680W Max</span>
+        </div>
+      </div>
+
+      <!-- Live SVG Schematic Preview -->
+      <div class="bg-slate-900 bg-tech-grid rounded-2xl border border-slate-800 p-5">
+        <svg viewBox="0 0 360 110" class="w-full h-24">
+          <!-- Input Plug -->
+          <rect x="14" y="34" width="44" height="42" rx="8" fill="#334155" stroke="#64748b" stroke-width="2" />
+          <rect x="4" y="42" width="10" height="7" rx="2" fill="#f59e0b" />
+          <rect x="4" y="61" width="10" height="7" rx="2" fill="#f59e0b" />
+          <!-- Cable Curve -->
+          <path id="cb-preview-cable" d="M 58 55 C 120 55, 130 22, 180 55 C 230 88, 240 55, 292 55" fill="none" stroke="#1e293b" stroke-width="14" stroke-linecap="round" />
+          <path id="cb-preview-stripe" d="M 58 55 C 120 55, 130 22, 180 55 C 230 88, 240 55, 292 55" fill="none" stroke="#f59e0b" stroke-width="3" stroke-dasharray="6 8" stroke-linecap="round" />
+          <!-- Outlet Box -->
+          <rect x="292" y="25" width="56" height="60" rx="8" fill="#1e293b" stroke="#94a3b8" stroke-width="2" />
+          <circle cx="310" cy="44" r="5" fill="#0f172a" stroke="#f59e0b" stroke-width="1.5" />
+          <circle cx="330" cy="44" r="5" fill="#0f172a" stroke="#f59e0b" stroke-width="1.5" />
+          <circle cx="310" cy="66" r="5" fill="#0f172a" stroke="#f59e0b" stroke-width="1.5" />
+          <circle cx="330" cy="66" r="5" fill="#0f172a" stroke="#f59e0b" stroke-width="1.5" />
+        </svg>
+        <p id="cb-preview-label" class="text-center text-xs font-mono-tech text-amber-400 mt-1">5m • 2.5mm² Heavy Copper • 4-Way</p>
+      </div>
+
+      <div id="cb-spec-summary" class="space-y-1">
+        <!-- Populated by js/app.js -->
+      </div>
+
+      <div class="pt-4 border-t border-slate-800 flex items-baseline justify-between">
+        <span class="text-sm text-slate-400">Estimated Total</span>
+        <span id="cb-total-price" class="font-display font-bold text-3xl text-amber-400">Rs. 6,200</span>
+      </div>
+
+      <div class="space-y-2.5">
+        <button id="cb-add-to-cart" type="button" class="w-full py-3.5 px-6 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm transition shadow-lg shadow-amber-500/20">
+          Add Custom Cord to Cart
+        </button>
+        <button id="cb-whatsapp-btn" type="button" class="w-full py-3 px-6 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm transition">
+          Send Specs via WhatsApp
+        </button>
+      </div>
+      <p class="text-[11px] text-slate-400 text-center">Includes brass ferrule crimping, continuity check &amp; 2-year warranty.</p>
+    </aside>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-slate-950 text-slate-300 border-t border-slate-800 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 text-center text-xs text-slate-500">
+      © 2026 VoltCraft Cords. Custom Handcrafted Wire Cords.
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
